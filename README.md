@@ -58,3 +58,13 @@ MIT License.
 *Lazy & Bald Software Corporation is a fictional name used for historical and humorous purposes. It is not a registered company or legal entity.*
 
 *Management responsibilities: classified.*
+
+
+## Current specification and development status
+
+- [Protocol 0.2.0](PROTOCOL.md): Human-approved experimental specification; message format `BUTTERFLY/0.1`.
+- [Historical 0.1 draft (recovered copy)](versions/0.1-draft/RECOVERED.md).
+- [0.21 experimental pilot reconstruction](versions/0.21-experimental/RECONSTRUCTED_DRAFT.md): historical evidence, not an approved specification.
+- [Changelog](CHANGELOG.md) and [roadmap](ROADMAP.md).
+
+Butterfly remains human-controlled and transport-independent. The pilot explored shared journals, incremental synchronization and targeted recovery. No guarantee of delivery, authenticity, security or context completeness is made. Reference implementation and reproducible tests are planned, not included in this update.
