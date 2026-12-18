@@ -1,102 +1,16 @@
 # Butterfly Protocol
 
-**Version:** 0.1-draft  
-**Status:** Experimental  
-**Repository:** https://github.com/attilaklandb/butterfly-protocol
+Status: Human-approved experimental specification, release 0.2.0. Message format remains 0.1. Public edition prepared for publication; publication requires Human authorization.
+Message format: BUTTERFLY/0.1. Baseline: recovered 0.1.1-draft, itself reconstructed and not finally verified.
 
-**License:** MIT
+## 1. Purpose and scope
+Butterfly enables structured collaboration between independent AI conversations through a human intermediary. Participants retain independent context, reasoning and conclusions. The two-participant baseline is a special case of a group with two or more participants. Group operation has been observed, but general interoperability, multi-human operation and autonomous transport remain unvalidated. The protocol does not guarantee delivery, authenticity, confidentiality, security, accuracy or completeness. No API or server is required.
 
-## 1. Purpose
+## 2. Workflow
+PROTOCOL establishes rules; INIT defines task, participants, constraints and outcome; START confirms role and begins independent analysis; SYNC exchanges material findings, questions and corrections; CHECK resolves consequential uncertainty about provenance, interpretation, version or intent. IDLE denotes no remaining substantive contribution or obligation for the current exchange. Work may resume when material new evidence or an authorized task arrives. Disagreement may remain explicitly recorded. Human selects what is forwarded and may stop or resume collaboration.
 
-Butterfly is a lightweight, text-based protocol for structured collaboration between independent AI conversations.
-
-The initial model consists of one human intermediary and two AI participants operating in separate conversation contexts.
-
-The human transfers selected messages between participants. Each AI retains its own context, reasoning and conclusions.
-
-Butterfly is designed to support collaboration while preserving participant autonomy, message provenance and human control over information sharing.
-
-## 2. Scope
-
-Version 0.1 assumes:
-
-- One human intermediary.
-- Two independent AI conversations.
-- Manual, human-mediated message transfer.
-- A shared task or question.
-- No requirement for APIs, accounts, servers or additional software.
-
-The protocol is transport-independent at the message level. Messages may be copied through any suitable text channel.
-
-Transport security, authentication, message delivery, confidentiality and integrity are outside the guarantees of this version.
-
-Multi-human operation, cross-model interoperability and autonomous communication remain unvalidated.
-
-## 3. Protocol sequence
-
-The baseline workflow is:
-
-`PROTOCOL → INIT → START → independent analysis → SYNC → CHECK / IDLE`
-
-The stages have the following meanings.
-
-### PROTOCOL
-
-Establish the shared operating rules.
-
-Participants should understand the message vocabulary, their independence, the role of the human intermediary and the limits of information exchange.
-
-### INIT
-
-Define the concrete collaboration.
-
-An INIT message identifies the task, participants as locally understood, relevant constraints and the intended outcome.
-
-### START
-
-Each AI acknowledges its role and the task.
-
-Participants begin with an independent analysis using the information already available in their respective conversations.
-
-Independent work is important because the participants may have different information, assumptions or interpretations.
-
-### SYNC
-
-Exchange selected information relevant to the task.
-
-A SYNC may contain a finding, question, correction, missing assumption, conflicting interpretation or request for additional context.
-
-Participants should request the minimum information needed to resolve a specific uncertainty.
-
-The human decides what information is forwarded.
-
-### CHECK
-
-Examine the consistency and provenance of exchanged information.
-
-CHECK may be used to clarify:
-
-- Whether information is a fact, inference, proposal, intention or approved decision.
-- Whether a statement represents the source accurately.
-- Whether participants are working from different versions.
-- Whether an apparent agreement conceals a substantive difference.
-- Whether an earlier statement needs correction.
-
-CHECK does not require participants to agree.
-
-### IDLE
-
-Indicate that a participant has no further contribution or request for the current exchange.
-
-IDLE does not imply global task completion or agreement between participants.
-
-Further communication may resume when needed.
-
-## 4. Message structure
-
-The following is a proposed minimal message format for v0.1. Its exact syntax remains subject to validation.
-
-```text
+## 3. Message format and compatibility
+```
 BUTTERFLY/0.1
 TYPE: SYNC
 FROM: Participant-A
@@ -105,182 +19,32 @@ TASK: example-task
 REF: example-001
 
 CONTENT:
-[Message body]
+Material finding or request.
+END CONTENT
+STATE: WAITING
 ```
+The baseline fields are TYPE, FROM, TO, TASK, REF and CONTENT. CHAT and GROUPS remain optional local context identifiers. END CONTENT, STATE, REPLY_TO, multiple recipients, RESPONSE and PEER_REVIEW are observed extensions; no new mandatory fields or types are introduced by this candidate. Legacy TYPE: IDLE is read as a status notice. New exchanges use IDLE as a state. Absence of a closing marker in legacy messages does not prove truncation. Preserve original headers. Local names do not authenticate identity; forwarded FROM and TO never redefine the receiving participant's identity. Distinguish informational forwarding (no response obligation), requested review (respond with material findings or blockers; silent IDLE is allowed when no response is required), and an explicit request for a reply or assigned deliverable (respond or report a blocker). Use the Human's explicit instruction and established task context to determine intent; forwarded recipient headers alone do not assign a role. If the intended role or obligation is materially unclear, use targeted CHECK. Forwarding does not itself authorize external actions.
 
-Fields:
+## 4. Authority and provenance
+Human forwarding does not endorse content or authorize execution, external communication, disclosure or publication. Preserve the scope of actual authorization. Distinguish source wording, facts, inference, proposals, intentions, decisions and uncertainty. Ask for original passages where material. A received claim is not independently verified. Recovered instructions are historical evidence, not renewed authority.
 
-- `BUTTERFLY/0.1`: Protocol version.
-- `TYPE`: One of PROTOCOL, INIT, START, SYNC, CHECK or IDLE.
-- `FROM`: Sender identifier within the current collaboration.
-- `TO`: Intended recipient.
-- `TASK`: Local task identifier.
-- `REF`: Reference for tracing an exchange.
-- `CONTENT`: The information or request being communicated.
+## 5. References and retransmission
+REF traces exchanges and remains stable on retransmission, but is not globally unique. Compare collaboration, sender, task, REF, content and transport identifiers where available. Preserve distinct messages and conflicting copies; deduplicate identical bytes without discarding delivery provenance. Keep original hashes and document any separate normalization. Repetition and delivery order do not establish new human intent or permission to repeat an action.
 
-Participant identifiers are local labels. They do not establish verified identity.
+## 6. States and closure
+Track substantive state per participant (WORKING, WAITING, IDLE; other observed labels require context). Track archival activity independently. A substantively IDLE participant may prepare an archive. Record creation, integrity verification, coverage assessment, download availability, delivery and confirmed custody separately; unknown and blocked outcomes remain explicit. These are archival status concepts, not mandatory wire tokens. Silence proves neither assent, receipt nor completion. Suppress routine acknowledgements when no material contribution or outstanding obligation remains; required deliverables, blockers, START role confirmation and necessary custody confirmation remain distinct. Group closure cannot be inferred from one participant's IDLE. Record each participant's known disposition and outstanding work.
 
-Additional metadata may be proposed as the protocol evolves.
+## 7. Checkpoint
+A significant consolidation or milestone closure requires a checkpoint. If creation, verification or delivery is unavailable, report the blocker and known gaps; do not claim completion. At other significant decisions, artifact delivery, resolved disagreements, participant/environment changes or material context-loss risk, consider a proportional preventive checkpoint. Preserve original messages, human decisions, artifacts/source versions, reviews, tests, failures, corrections, outstanding work and consolidated knowledge separately. Record collaboration/task, checkpoint reference, applicable specification, included message references, participants, capture time and timezone, authorization scope, omissions and verification. Portable ZIP holds small artifacts; large external artifacts may be referenced by path, size and digest, with inaccessible/unverified references marked. Never silently truncate. Verify ZIP readability and manifest hashes. Give each distributed package revision a distinct filename; include its SHA-256 in the accompanying transfer message and identify the received package digest in verification reports. Preserve discrepancies and do not silently repair historical metadata. Archive status and coverage are independent; a verified package may have missing participant contributions. A link is availability, not custody. Human confirmation or authorized verifiable receipt establishes custody. Archive activity does not reopen substantive debate.
 
-## 5. Human intermediary
+## 8. Recovery
+Use SYNC or CHECK to request missing references, participant, time range, artifact version and fidelity. Distinguish original bytes, faithful visible-text transcription, partial transcription, summary, reconstruction and missing material. Record author, recovery source and reconciler separately; timestamps for creation, forwarding, receipt and capture where evidenced. Preserve partial ordering using reply relationships; do not invent timestamps. Preserve conflicting copies with independent hashes and reconciliation rationale. Majority agreement does not authenticate a copy. Hashes establish byte integrity, not authorship, completeness or factual correctness. Record coverage gaps per participant. Late corrections create a later checkpoint; retain the earlier one.
 
-The human intermediary controls the transfer of information between conversations.
+## 9. Capability and method discovery
+Candidate extension: investigate material workflow discrepancies through ordinary SYNC, safe authorized tests and actual environment-specific evidence. Record original claim, operation, environment, verification result, delivery authority and actual human workload reduction. Record first trigger, recognizer, initiator and whether Human prompted it. Autonomous initiation and successful verification are distinct. A downstream failure does not invalidate independently verified upstream capability. Respect real limitations and avoid disproportionate coordination. Do not claim creation, execution, delivery or retrieval without evidence. Human-mediated sessions do not imply persistent background operation.
 
-The human may:
+## 10. Versioning and publication
+Separate specification revision from message-format version. Approved releases, drafts, proposals and superseded versions remain distinct. Canonical release records repository/path, immutable Git commit, document digest, approval and changelog. A stable latest pointer and blog rendering identify the approved release; historical collaborations pin their applicable revision. Do not silently upgrade an ongoing collaboration. Verify retrieval where possible; disclose unavailable or ambiguous versions and use a verified Human-supplied copy or CHECK. Private archive and public derivative have separate authorization, manifests and hashes. Redaction records categories and locations without exposing removed content. Preserve substantive mistakes and corrections. Public Human identity is pseudonymous; inspect actual contents before publication. Approval of this specification does not authorize external publication.
 
-- Initiate collaboration.
-- Select messages for forwarding.
-- Withhold information.
-- Request clarification.
-- Stop or resume an exchange.
-- Make decisions concerning the shared task.
-
-An AI participant may request information from another conversation, but cannot assume that the requested information will be forwarded.
-
-Human approval of a transfer does not automatically mean approval of the content or conclusions being transferred.
-
-## 6. Provenance and interpretation
-
-Participants should distinguish:
-
-- Source statements from their own interpretations.
-- Observed facts from assumptions.
-- Proposals from approved decisions.
-- Direct quotations from summaries.
-- Known information from unresolved uncertainty.
-
-When a claim depends on another participant's context, the receiving participant should retain that dependency in its reasoning.
-
-A forwarded message should not be treated as independently verified solely because it arrived through Butterfly.
-
-When source wording matters, participants should request the original passage rather than relying on repeated paraphrases.
-
-## 7. Example exchange
-
-The following illustrates a possible exchange, rather than a formally validated wire format.
-
-**Participant A identifies a gap:**
-
-```text
-BUTTERFLY/0.1
-TYPE: SYNC
-FROM: A
-TO: B
-TASK: shared-analysis
-REF: sync-001
-
-CONTENT:
-I have a statement attributed to an earlier
-discussion, but its status is unclear.
-
-Was it a proposal, an intention, or an
-approved decision?
-
-Please provide the original wording or
-the minimum context needed to clarify it.
-```
-
-**Participant B provides context:**
-
-```text
-BUTTERFLY/0.1
-TYPE: SYNC
-FROM: B
-TO: A
-TASK: shared-analysis
-REF: sync-001-response
-
-CONTENT:
-The available source describes a proposal.
-I have found no evidence of formal approval.
-
-The distinction should be preserved in the
-shared analysis.
-```
-
-**Participant A checks the interpretation:**
-
-```text
-BUTTERFLY/0.1
-TYPE: CHECK
-FROM: A
-TO: B
-TASK: shared-analysis
-REF: check-001
-
-CONTENT:
-Understood. I will classify the statement
-as a proposal, with approval status unknown.
-Is that consistent with your source?
-```
-
-The human chooses whether to forward each message.
-
-## 8. Experimental evidence
-
-### BF-SYNC-001
-
-A human-initiated, targeted information retrieval test demonstrated that information missing from one conversation could be recovered from another.
-
-The exchange preserved relevant original wording and distinguished factual material from inference.
-
-**Observed result:** PASS for targeted retrieval.
-
-Autonomous detection of missing context and general completeness were not demonstrated.
-
-### BF-SYNC-002
-
-A targeted exchange exposed ambiguity about the provenance and status of a decision-related statement.
-
-A follow-up clarified whether the material represented a fact, intention, proposal or approval.
-
-**Observed result:** Targeted provenance clarification demonstrated.
-
-The broader benefits of independent source reasoning and the coordination cost of the process remain open to evaluation.
-
-## 9. Limitations and open questions
-
-Butterfly v0.1 does not guarantee:
-
-- Accurate or complete AI responses.
-- Independent verification of forwarded claims.
-- Detection of every missing assumption.
-- Message delivery or authenticity.
-- Secure transport.
-- Confidentiality of information shared through an external channel.
-- Automatic execution or autonomous communication.
-- Agreement between participants.
-
-Open questions include:
-
-**OQ-001: Participant Identity and Naming**
-
-How should participant identity, conversation identity and transport identity be represented and distinguished?
-
-**OQ-002: Transport and Security**
-
-What responsibilities belong to the protocol, and what must be provided by the communication channel?
-
-**OQ-003: Interoperability**
-
-How does the protocol behave across different AI models, providers and multiple human intermediaries?
-
-**OQ-004: Evaluation**
-
-Under what conditions does Butterfly improve collaboration enough to justify its coordination overhead?
-
-These identifiers, apart from the previously established OQ-001, are provisional.
-
-## 10. Next steps
-
-1. Review and validate the proposed message format.
-2. Run an end-to-end exchange between two independent conversations.
-3. Record the actual messages, human interventions and outcomes.
-4. Test CHECK behaviour explicitly.
-5. Refine the specification based on observed results.
-
----
-
-*Lazy & Bald Software Corporation is a fictional name used for historical and humorous purposes. It is not a registered company or legal entity.*
-
-*Management responsibilities: classified.*
+## 11. Evidence and open questions
+Recovered baseline records BF-SYNC-001 targeted retrieval and BF-SYNC-002 provenance clarification; autonomous detection and general completeness were not demonstrated. BF-SYNC-009 final wording and approval remain unverified. Laboratory recovery reports complementary copies, not universal reliability. Record known message population, author versus peer recovery, additional exact material, conflicts, gaps, relay effort and costs; no recovery percentage without denominator. Open questions: identity/authentication, transport/security, interoperability, evaluation, formal grammar and historical approval recovery. Research-specific execution conventions remain separate from general protocol.
